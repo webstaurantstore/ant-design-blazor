@@ -12,13 +12,13 @@ using Moq;
 
 namespace AntDesign.Tests
 {
-    public class AntDesignTestBase : TestContext, IDisposable
+    public class AntDesignTestBase : BunitContext, IDisposable
     {
         protected const string DateFormat = "dd/MM/yyyy";
         protected const string TimeFormat = "yyyy-MM-dd HH:mm:ss";
         protected readonly CultureInfo Culture = CultureInfo.InvariantCulture;
 
-        public TestContext Context => this;
+        public BunitContext Context => this;
         public NavigationManager NavigationManager => Services.GetRequiredService<NavigationManager>();
 
         public Mock<IDomEventListener> MockedDomEventListener { get; set; } = new Mock<IDomEventListener>();
