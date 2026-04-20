@@ -48,7 +48,7 @@
         var lastValue = select.Instance.Value;
         //Act		
         _model.Name = newValue;
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Model, _model));
+        cut.Render(parameters => parameters.Add(p => p.Model, _model));
         //Assert		
         lastValue.Should().Be(modelValue);
         select.Instance.Value.Should().Be(newValue);
@@ -80,7 +80,7 @@
         var lastValue = select.Instance.Value;
         //Act		
         _model.Name = "Lucy";
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Model, _model));
+        cut.Render(parameters => parameters.Add(p => p.Model, _model));
         //Assert		
         lastValue.Should().Be("John");
         select.Instance.SelectedOptionItems.Values.Should().ContainEquivalentOf(new { Label = "Lucy", Value = "Lucy" });

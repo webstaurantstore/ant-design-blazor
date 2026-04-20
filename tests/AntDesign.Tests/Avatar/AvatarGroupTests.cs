@@ -38,7 +38,7 @@ namespace AntDesign.Tests.Avatar
                 builder.CloseComponent();
             };
 
-            var systemUnderTest = RenderComponent<AvatarGroup>(parameters => parameters
+            var systemUnderTest = Render<AvatarGroup>(parameters => parameters
                 .Add(x => x.ChildContent, fragment));
 
             systemUnderTest.FindAll(".ant-avatar").Count.Should().Be(3);
@@ -74,7 +74,7 @@ namespace AntDesign.Tests.Avatar
                 builder.CloseComponent();
             };
 
-            var systemUnderTest = RenderComponent<AvatarGroup>(parameters => parameters
+            var systemUnderTest = Render<AvatarGroup>(parameters => parameters
                 .Add(x => x.ChildContent, fragment)
                 .Add(x => x.MaxCount, 2));
 
@@ -125,7 +125,7 @@ namespace AntDesign.Tests.Avatar
                 builder.CloseComponent();
             };
 
-            var systemUnderTest = RenderComponent<AvatarGroup>(parameters => parameters
+            var systemUnderTest = Render<AvatarGroup>(parameters => parameters
                 .Add(x => x.ChildContent, fragment));
 
             systemUnderTest.MarkupMatches("<div class=\"ant-avatar-group\" diff:ignoreChildren></div>");

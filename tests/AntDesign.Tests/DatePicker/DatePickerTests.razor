@@ -222,7 +222,7 @@
         
         // Change placeholder
         placeholder = "New Placeholder";
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Placeholder, placeholder));
+        cut.Render(parameters => parameters.Add(p => p.Placeholder, placeholder));
         
         //Assert - verify the component handles the change correctly
         cut.Find("input").GetAttribute("placeholder").Should().Be(placeholder);

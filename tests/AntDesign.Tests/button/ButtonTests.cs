@@ -12,7 +12,7 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_an_empty_button()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>();
+            var cut = Context.Render<AntDesign.Button>();
             cut.MarkupMatches(@"
                 <button class=""ant-btn ant-btn-default"" id:ignore type=""button"" ant-click-animating-without-extra-node=""false""></button>
             ");
@@ -21,7 +21,7 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_a_button_with_contents()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.AddChildContent("Save")
             );
 
@@ -32,7 +32,7 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_a_button_with_contents_with_arialabel()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
             {
                 p.AddChildContent("Save");
                 p.Add(x => x.AriaLabel, "Save");
@@ -46,7 +46,7 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_a_disabled_the_button()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.Add(x => x.Disabled, true)
             );
 
@@ -62,7 +62,7 @@ namespace AntDesign.Tests.Button
         [InlineData(ButtonType.Link)]
         public void Renders_buttons_of_different_types(ButtonType type)
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.Add(x => x.Type, type)
             );
 
@@ -76,7 +76,7 @@ namespace AntDesign.Tests.Button
         {
             var clicked = false;
 
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.Add(x => x.OnClick, args => clicked = true)
             );
 
@@ -89,7 +89,7 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_loading_icon()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.Add(x => x.Loading, true)
             );
 
@@ -104,11 +104,11 @@ namespace AntDesign.Tests.Button
         [Fact]
         public void Renders_when_type_is_changed()
         {
-            var cut = Context.RenderComponent<AntDesign.Button>(p =>
+            var cut = Context.Render<AntDesign.Button>(p =>
                 p.Add(x => x.Type, ButtonType.Default)
             );
 
-            cut.SetParametersAndRender(p =>
+            cut.Render(p =>
                 p.Add(x => x.Type, ButtonType.Dashed)
             );
 

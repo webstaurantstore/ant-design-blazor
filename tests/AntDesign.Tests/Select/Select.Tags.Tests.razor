@@ -79,7 +79,7 @@
         //TOOD: When using @bind-Values, bUnit does not render the selected items. This 
         //		Requires investigation - more likely scenario is that Select components
         //		should be refactored.
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Values, values));   		
+        cut.Render(parameters => parameters.Add(p => p.Values, values));   		
         //Assert
         var items = cut.Find("div.ant-select-selection-overflow").Children;
         var tags = items.Where(i => i.ClassList.Count() == 1);

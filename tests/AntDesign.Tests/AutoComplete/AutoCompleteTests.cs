@@ -18,7 +18,7 @@ namespace AntDesign.Tests.AutoComplete
         public void AutoComplete_apply_class()
         {
             JSInterop.Setup<HtmlElement>("AntDesign.interop.domInfoHelper.getInfo", _ => true);
-            var component = RenderComponent<AutoComplete<string>>(parameters => parameters
+            var component = Render<AutoComplete<string>>(parameters => parameters
                 .Add(x => x.Class, "test"));
 
             component.Find("input").ClassList.Contains("test").Should().BeTrue();
@@ -36,7 +36,7 @@ namespace AntDesign.Tests.AutoComplete
 
 
             var options = new List<string> { "one", "two", "three" };
-            var cut = RenderComponent<AutoComplete<string>>(parameters => parameters
+            var cut = Render<AutoComplete<string>>(parameters => parameters
                 .Add(p => p.Options, options)
                 .Add(p => p.AllowFilter, false));
 
@@ -60,7 +60,7 @@ namespace AntDesign.Tests.AutoComplete
 
             // update the options collection while panel is open
             options = new List<string> { "alpha", "beta" };
-            cut.SetParametersAndRender(parameters => parameters.Add(p => p.Options, options));
+            cut.Render(parameters => parameters.Add(p => p.Options, options));
 
             // inspect internal _filteredOptions field to make sure it's updated
             var inst = cut.Instance;

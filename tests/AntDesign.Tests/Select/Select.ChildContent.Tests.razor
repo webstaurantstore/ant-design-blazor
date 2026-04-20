@@ -58,7 +58,7 @@
 
         // Act: change suffix and force re-render
         suffix = "_v2";
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Disabled, false));
+        cut.Render(parameters => parameters.Add(p => p.Disabled, false));
 
     // Assert updated label (check selector content)
     cut.Find(".ant-select-selector").TextContent.Trim().Should().Be("Lucy_v2");

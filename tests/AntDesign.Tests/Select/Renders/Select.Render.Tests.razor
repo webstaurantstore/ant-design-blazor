@@ -134,11 +134,11 @@
         );
 
         // initial render with single selected (may include default enum "None" depending on internal representation)
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
 
         // Act - external update (flags combined)
         value |= Fruits.Pear;
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
 
         // Wait a short while for the UI to reflect the combined flags and ignore potential default 'None' tag
         await cut.InvokeAsync(async () =>
@@ -183,11 +183,11 @@
         );
 
         // ensure initial render has no selected items
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
 
         // Act - set a value that is NOT present in the options (external change)
         value = "missing";
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
 
         // Assert - no selected items should be rendered (cleared)
         var selected = cut.FindAll("span.ant-select-selection-item-content");
@@ -205,7 +205,7 @@
         );
 
         // ensure the component reflects the combined flags
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
         var initial = cut.FindAll("span.ant-select-selection-item-content");
         initial.Select(x => x.TextContent.Trim()).Should().Contain(new[] { "Apple", "Pear" });
 
@@ -248,7 +248,7 @@
         );
 
         // ensure the component reflects the combined flags
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
         var initial = cut.FindAll("span.ant-select-selection-item-content");
         initial.Select(x => x.TextContent.Trim()).Should().Contain(new[] { "Apple", "Pear" });
 
@@ -288,7 +288,7 @@
         // Wait briefly to ensure the clear operation fully settled
         await Task.Delay(5);
         value = Fruits.Apple;
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, value));
+        cut.Render(parameters => parameters.Add(p => p.Value, value));
 
         // Assert - bound value should be only Apple (previous Pear must not be restored)
         value.Should().Be(Fruits.Apple);

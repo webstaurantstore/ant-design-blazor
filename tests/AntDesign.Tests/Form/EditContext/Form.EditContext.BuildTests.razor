@@ -64,7 +64,7 @@
 		cut.Find("input").KeyUp(String.Empty);
 		_model = new();
 		handlerExecuted = false;
-		cut.SetParametersAndRender(parameters => parameters.Add(p => p.Model, _model));
+		cut.Render(parameters => parameters.Add(p => p.Model, _model));
 		var input = cut.FindComponent<AntDesign.Input<string>>();
 		input.Find("input").Input("newValue");
 		input.Find("input").KeyUp(String.Empty);

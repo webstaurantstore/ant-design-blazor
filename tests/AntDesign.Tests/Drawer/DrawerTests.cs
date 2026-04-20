@@ -26,7 +26,7 @@ namespace AntDesign.Tests.Drawer
         [InlineData(DrawerPlacement.Bottom, "height:256px;transform:translateY(100%);", "")]
         public void ItShouldRenderWrapperProperly(DrawerPlacement placement, string contentWrapperStyle, string bodyWrapperStyle)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Placement, placement));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Placement, placement));
 
             systemUnderTest.MarkupMatches($@"<div class=""ant-drawer ant-drawer-{placement.ToString().ToLowerInvariant()}"" style=""z-index:-9999;"" id:ignore>
                 <div class=""ant-drawer-content-wrapper"" style=""{contentWrapperStyle}"" id:ignore>
@@ -60,9 +60,9 @@ namespace AntDesign.Tests.Drawer
         [InlineData(DrawerPlacement.Left, DrawerPlacement.Bottom, "height:256px;transform:translateY(100%);", "")]
         public void ItShouldChangePlacementAfterRender(DrawerPlacement initialPlacement, DrawerPlacement placement, string contentWrapperStyle, string bodyWrapperStyle)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Placement, initialPlacement));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Placement, initialPlacement));
 
-            systemUnderTest.SetParametersAndRender(parameters => parameters.Add(x => x.Placement, placement));
+            systemUnderTest.Render(parameters => parameters.Add(x => x.Placement, placement));
 
             systemUnderTest.MarkupMatches($@"<div class=""ant-drawer ant-drawer-{placement.ToString().ToLowerInvariant()}"" style=""z-index:-9999;"" id:ignore>
                 <div class=""ant-drawer-content-wrapper"" style=""{contentWrapperStyle}"" id:ignore>
@@ -92,7 +92,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldRenderTitle()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Title, "Test Title"));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Title, "Test Title"));
 
             systemUnderTest.Find(".ant-drawer-title").MarkupMatches(@"<div class=""ant-drawer-title"">Test Title</div>");
         }
@@ -107,7 +107,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Title, fragment));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Title, fragment));
 
             systemUnderTest.Find(".ant-drawer-title").MarkupMatches(@"<div class=""ant-drawer-title""><span>Testing</span></div>");
         }
@@ -115,7 +115,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldNotRenderMaskWhenTurnedOff()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Mask, false));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Mask, false));
 
             systemUnderTest.FindAll(".ant-drawer-mask").Should().BeEmpty();
         }
@@ -123,7 +123,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldNotRenderCloseButtonWhenTurnedOff()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Closable, false));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Closable, false));
 
             systemUnderTest.FindAll(".ant-drawer-close").Should().BeEmpty();
         }
@@ -131,7 +131,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldRenderContentString()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Content, "Test Llama"));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Content, "Test Llama"));
 
             systemUnderTest.Find(".ant-drawer-body").MarkupMatches(@"<div class=""ant-drawer-body"">Test Llama</div>");
         }
@@ -146,7 +146,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Content, fragment));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Content, fragment));
 
             systemUnderTest.Find(".ant-drawer-body").MarkupMatches(@"<div class=""ant-drawer-body"">
                 <span>Testing</span>
@@ -163,7 +163,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.ChildContent, fragment));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.ChildContent, fragment));
 
             systemUnderTest.Find(".ant-drawer-body").MarkupMatches(@"<div class=""ant-drawer-body"">
                 <span>Testing</span>
@@ -180,7 +180,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.ChildContent, fragment)
                 .Add(x => x.Content, "First Content"));
 
@@ -207,7 +207,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.ChildContent, childContent)
                 .Add(x => x.Content, fragment));
 
@@ -220,7 +220,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldRenderGivenZIndexWhenVisible()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.ZIndex, 4000)
                 .Add(x => x.Visible, true));
 
@@ -230,7 +230,7 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldRenderZIndexBelowEverythingWhenNotVisible()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.ZIndex, 4000)
                 .Add(x => x.Visible, false));
 
@@ -245,7 +245,7 @@ namespace AntDesign.Tests.Drawer
         //[InlineData("bottom", "transition:transform 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86) 0s height 0s cubic-bezier(0.78, 0.14, 0.15, 0.86) 0.3s;")]
         //public void ItShouldRenderProperAnimationStyleWhenVisible(string placement, string expectedStyle)
         //{
-        //    var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+        //    var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
         //        .Add(x => x.Placement, placement)
         //        .Add(x => x.Visible, true));
 
@@ -258,7 +258,7 @@ namespace AntDesign.Tests.Drawer
         [InlineData(DrawerPlacement.Left, 25, "transform: translateX(25px)")]
         public void ItShouldRenderProperOffsetXStyleWhenVisible(DrawerPlacement placement, int offset, string expectedStyle)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.Placement, placement)
                 .Add(x => x.Visible, true)
                 .Add(x => x.OffsetX, offset));
@@ -272,7 +272,7 @@ namespace AntDesign.Tests.Drawer
         [InlineData(DrawerPlacement.Bottom, 25, "transform: translateY(-25px)")]
         public void ItShouldRenderProperOffsetYStyleWhenVisible(DrawerPlacement placement, int offset, string expectedStyle)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.Placement, placement)
                 .Add(x => x.Visible, true)
                 .Add(x => x.OffsetY, offset));
@@ -289,7 +289,7 @@ namespace AntDesign.Tests.Drawer
             {
                 closed = true;
             };
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.OnClose, onClose)
                 .Add(x => x.Visible, true)
                 .Add(x => x.MaskClosable, true));
@@ -307,7 +307,7 @@ namespace AntDesign.Tests.Drawer
             {
                 closed = true;
             };
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.OnClose, onClose)
                 .Add(x => x.Visible, true)
                 .Add(x => x.MaskClosable, false));
@@ -325,7 +325,7 @@ namespace AntDesign.Tests.Drawer
             {
                 closed = true;
             };
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.OnClose, onClose));
 
             systemUnderTest.InvokeAsync(() => systemUnderTest.Find(".ant-drawer-close").TriggerEvent("onclick", new MouseEventArgs()));
@@ -341,11 +341,11 @@ namespace AntDesign.Tests.Drawer
             {
                 closed = true;
             };
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.Placement, DrawerPlacement.Right)
                 .Add(x => x.Visible, true));
 
-            systemUnderTest.SetParametersAndRender(parameters => parameters.Add(x => x.Visible, false));
+            systemUnderTest.Render(parameters => parameters.Add(x => x.Visible, false));
 
             closed.Should().BeFalse();
         }
@@ -361,12 +361,12 @@ namespace AntDesign.Tests.Drawer
                 return Task.CompletedTask;
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.Placement, DrawerPlacement.Right)
                 .Add(x => x.Visible, false)
                 .Add(x => x.OnOpen, onOpen));
 
-            systemUnderTest.SetParametersAndRender(parameters => parameters.Add(x => x.Visible, true));
+            systemUnderTest.Render(parameters => parameters.Add(x => x.Visible, true));
 
             opened.Should().BeTrue();
         }
@@ -374,11 +374,11 @@ namespace AntDesign.Tests.Drawer
         [Fact]
         public void ItShouldCloseWhenVisibleChangedToFalseAfterRender()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters
                 .Add(x => x.Placement, DrawerPlacement.Right)
                 .Add(x => x.Visible, true));
 
-            systemUnderTest.SetParametersAndRender(parameters => parameters.Add(x => x.Visible, false));
+            systemUnderTest.Render(parameters => parameters.Add(x => x.Visible, false));
         }
 
         [Fact]
@@ -391,7 +391,7 @@ namespace AntDesign.Tests.Drawer
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Drawer>(parameters => parameters.Add(x => x.Handler, fragment));
+            var systemUnderTest = Render<AntDesign.Drawer>(parameters => parameters.Add(x => x.Handler, fragment));
 
             systemUnderTest.MarkupMatches(@"<div diff:ignoreAttributes>
                 <div class=""ant-drawer-content-wrapper"" diff:ignoreAttributes>

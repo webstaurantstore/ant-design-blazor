@@ -50,7 +50,7 @@
             OnDataSourceChanged="OnDataSourceChangedHandler">
         </AntDesign.Select>);
         //Act
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, new List<Person>()));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, new List<Person>()));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -74,7 +74,7 @@
     );
         //Act
         _persons[2] = new Person(2, "ReplacedPersonItem");
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -97,7 +97,7 @@
         </AntDesign.Select>);
         //Act
         _persons.Add(new Person(5, "Fank"));
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -120,7 +120,7 @@
         </AntDesign.Select>);
         //Act
         _persons.RemoveAt(0);
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -143,7 +143,7 @@
         </AntDesign.Select>);
         //Act
         _persons.Clear();
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -167,7 +167,7 @@
             </AntDesign.Select>
         );
         //Act
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
             parameters
                 .Add(p => p.DataSource, new List<Person>() { new Person(5, "NewPerson") })
                 .Add(p => p.Value, 5)
@@ -199,7 +199,7 @@
             </AntDesign.Select>
         );
         //Act
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         var options = cut.FindAll(".ant-select-item-option-content");
         var selectedItem = cut.Find(".ant-select-selection-item");
@@ -228,7 +228,7 @@
         );
         handlerCalled = false;
         //Act
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert
         handlerCalled.Should().BeFalse();
     }
@@ -250,7 +250,7 @@
                                OnDataSourceChanged="OnDataSourceChangedHandler">
             </AntDesign.Select>);
         //Act
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, null));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, null));
         //Assert
         handlerCalled.Should().BeTrue();
     }
@@ -275,7 +275,7 @@
         );
         //Act
         _personsClass[1].Name = "Lucie";
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _personsClass));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _personsClass));
         //Assert
         cut.Find("span.ant-select-selection-item").TextContent.Trim().Should().Be(_personsClass[1].Name);
         handlerCalled.Should().BeTrue();
@@ -301,7 +301,7 @@
         );
         var newDataSource = new List<Person>(_persons) { new Person(5, "NewPerson") };
         //Act
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
             parameters
                 .Add(p => p.DataSource, newDataSource)
         );
@@ -335,7 +335,7 @@
         );
         var newDataSource = new List<string>() { "NewPerson" }.Union(_personsString).ToList();
         //Act
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
             parameters
                 .Add(p => p.DataSource, newDataSource)
         );
@@ -380,7 +380,7 @@
     </AntDesign.Select>
         );
         //Act
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
             parameters
                 .Add(p => p.DataSource, newPersons)
         );
@@ -425,7 +425,7 @@
     </AntDesign.Select>
         );
         //Act
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
             parameters
                 .Add(p => p.DataSource, newPersons)
         );

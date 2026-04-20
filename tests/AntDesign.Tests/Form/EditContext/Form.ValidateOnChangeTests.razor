@@ -57,7 +57,7 @@
         );
 
         // Act: toggle ValidateOnChange to true
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.ValidateOnChange, true));
+        cut.Render(parameters => parameters.Add(p => p.ValidateOnChange, true));
 
         // trigger a field changed notification directly on the EditContext
         cut.Instance.EditContext.NotifyFieldChanged(cut.Instance.EditContext.Field("Name"));
@@ -94,7 +94,7 @@
         );
 
         // Act: toggle ValidateOnChange to false
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.ValidateOnChange, false));
+        cut.Render(parameters => parameters.Add(p => p.ValidateOnChange, false));
 
         // trigger a field changed notification directly on the EditContext
         cut.Instance.EditContext.NotifyFieldChanged(cut.Instance.EditContext.Field("Name"));

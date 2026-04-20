@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -28,7 +28,7 @@ namespace AntDesign.Tests.Upload
                 Percent = 100
             };
             var fileList = new List<UploadFileItem> { existingFile };
-            var component = Context.RenderComponent<AntDesign.Upload>(parameters => parameters
+            var component = Context.Render<AntDesign.Upload>(parameters => parameters
                 .Add(p => p.Action, "https://example.com/upload")
                 .Add(p => p.FileList, fileList)
                 .Add(p => p.ChildContent, "some content"));

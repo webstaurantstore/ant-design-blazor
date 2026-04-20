@@ -15,7 +15,7 @@ namespace AntDesign.Tests.Breadcrumb
         {
             const string Href = "#SomeAnchor";
 
-            var systemUnderTest = RenderComponent<BreadcrumbItem>(parameters => parameters
+            var systemUnderTest = Render<BreadcrumbItem>(parameters => parameters
                 .Add(x => x.Href, Href)
                 .Add(x => x.ChildContent, "Child Content")
             );
@@ -30,7 +30,7 @@ namespace AntDesign.Tests.Breadcrumb
         [Fact]
         public void ItShouldNotRenderLInkWhenHrefNotGiven()
         {
-            var systemUnderTest = RenderComponent<BreadcrumbItem>(parameters => parameters
+            var systemUnderTest = Render<BreadcrumbItem>(parameters => parameters
                 .Add(x => x.ChildContent, "Child Content")
             );
 
@@ -42,7 +42,7 @@ namespace AntDesign.Tests.Breadcrumb
         [Fact]
         public void ItemShouldGetBreadcrumbSeparatorAndRenderProperly()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Breadcrumb>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Breadcrumb>(parameters => parameters
                 .Add(x => x.Separator, "-")
                 .AddChildContent<BreadcrumbItem>(itemParameters => itemParameters.Add(x => x.ChildContent, "Link Item"))
             );
@@ -58,7 +58,7 @@ namespace AntDesign.Tests.Breadcrumb
         {
             string value = "";
 
-            var systemUnderTest = RenderComponent<BreadcrumbItem>(parameters => parameters
+            var systemUnderTest = Render<BreadcrumbItem>(parameters => parameters
                 .Add(x => x.ChildContent, "Child Content")
                 .Add(x => x.OnClick, (args) => value = "clicked!")
             );
@@ -73,7 +73,7 @@ namespace AntDesign.Tests.Breadcrumb
         {
             JSInterop.SetupVoid("AntDesign.interop.styleHelper.addCls", _ => true);
 
-            var systemUnderTest = RenderComponent<BreadcrumbItem>(parameters => parameters
+            var systemUnderTest = Render<BreadcrumbItem>(parameters => parameters
                 .Add(x => x.ChildContent, "Child Content")
                 .Add(x => x.Overlay, "")
             );

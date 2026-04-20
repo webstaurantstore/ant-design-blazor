@@ -11,7 +11,7 @@ namespace AntDesign.Tests.Overlay
         [Fact]
         public void Renders_a_base_overlay_trigger()
         {
-            var cut = Context.RenderComponent<AntDesign.Internal.OverlayTrigger>();
+            var cut = Context.Render<AntDesign.Internal.OverlayTrigger>();
         }
     }
 }

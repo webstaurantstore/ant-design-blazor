@@ -13,7 +13,7 @@ namespace AntDesign.Tests.Comment
         [Fact]
         public void ItShouldRenderWithStandardParameterValues()
         {
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.Avatar, "AvatarUrl")
                 .Add(x => x.Content, "Some comment")
@@ -55,7 +55,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseElement();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.AvatarTemplate, fragment)
                 .Add(x => x.Content, "Some comment")
@@ -76,7 +76,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseElement();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Avatar, "IconUrl")
                 .Add(x => x.AuthorTemplate, fragment)
                 .Add(x => x.Content, "Some comment")
@@ -97,7 +97,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseElement();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Avatar, "IconUrl")
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.DatetimeTemplate, fragment)
@@ -119,7 +119,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseElement();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Avatar, "IconUrl")
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.ContentTemplate, fragment)
@@ -147,7 +147,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseElement();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Avatar, "IconUrl")
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.Content, "Comment here")
@@ -172,7 +172,7 @@ namespace AntDesign.Tests.Comment
                 builder.CloseComponent();
             };
 
-            var cut = Context.RenderComponent<AntDesign.Comment>(parameters => parameters
+            var cut = Context.Render<AntDesign.Comment>(parameters => parameters
                 .Add(x => x.Author, "Han Solo")
                 .Add(x => x.Avatar, "AvatarUrl")
                 .Add(x => x.Content, "Some comment")

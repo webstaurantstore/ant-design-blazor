@@ -252,7 +252,7 @@
 
         cut.Find("input").Attributes.SingleOrDefault(x => x.Name.ToLowerInvariant() == "maxlength").Should().BeNull();
 
-        cut.SetParametersAndRender(parameters => parameters.Add(x => x.MaxLength, 50));
+        cut.Render(parameters => parameters.Add(x => x.MaxLength, 50));
 
         cut.WaitForAssertion(() => cut.Find("input").Attributes.Single(x => x.Name.ToLowerInvariant() == "maxlength").Value.Should().Be("50"));
     }

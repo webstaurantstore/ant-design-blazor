@@ -12,7 +12,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_defaults()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.AddChildContent("Contents");
             });
@@ -24,7 +24,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_all_options()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Flex, 1);
                 p.Add(x => x.Span, 2);
@@ -42,7 +42,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Span, 2);
                 p.AddChildContent("Contents");
@@ -55,7 +55,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_column_string_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Span, "3");
                 p.AddChildContent("Contents");
@@ -72,7 +72,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_column_span_and_xs_column_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Span, 5);
                 p.Add(x => x.Xs, 6);
@@ -90,7 +90,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_all_xs_options()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(
                     x => x.Xs,
@@ -112,7 +112,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_xs_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Xs, 4);
                 p.AddChildContent("Contents");
@@ -125,7 +125,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_xs_column_embedded_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Xs, new AntDesign.EmbeddedProperty { Span = 3 });
                 p.AddChildContent("Contents");
@@ -142,7 +142,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_sm_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Sm, 2);
                 p.AddChildContent("Contents");
@@ -159,7 +159,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_md_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Md, 2);
                 p.AddChildContent("Contents");
@@ -176,7 +176,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_lg_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Lg, 2);
                 p.AddChildContent("Contents");
@@ -193,7 +193,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_xl_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Xl, 2);
                 p.AddChildContent("Contents");
@@ -210,7 +210,7 @@ namespace AntDesign.Tests.Grid
         [Fact]
         public void Render_with_xxl_column_int_span()
         {
-            var cut = Context.RenderComponent<AntDesign.Col>(p =>
+            var cut = Context.Render<AntDesign.Col>(p =>
             {
                 p.Add(x => x.Xxl, 2);
                 p.AddChildContent("Contents");

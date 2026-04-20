@@ -39,7 +39,7 @@ namespace AntDesign.Tests.Notification
                 .ReturnsAsync(new NotificationRef(new(), new()))
                 .Verifiable();
 
-            var systemUnderTest = RenderComponent<NotificationTestComponent>();
+            var systemUnderTest = Render<NotificationTestComponent>();
             systemUnderTest.Find("button#testNotificationBtn").Click();
 
             _notificationServiceMock.Verify();

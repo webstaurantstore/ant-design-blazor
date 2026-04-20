@@ -105,7 +105,7 @@
     public async Task DataSource_Update()
     {
         // Create a container component to hold the Tree component
-        var cut = RenderComponent<TreeContainer>();
+        var cut = Render<TreeContainer>();
 
         // Find the Tree component within the container
         var tree = cut.FindComponent<Tree<AntDesign.Tests.Tree.TreeContainer.Data>>();

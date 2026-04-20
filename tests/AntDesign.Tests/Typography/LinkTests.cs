@@ -13,7 +13,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderBasicProperly()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .AddChildContent("Something"));
 
             systemUnderTest.MarkupMatches($@"<a class=""ant-typography"">Something</a>");
@@ -25,7 +25,7 @@ namespace AntDesign.Tests.Typography
         [InlineData(TextElementType.Danger, "ant-typography-danger")]
         public void ItShouldRenderTypesProperly(TextElementType type, string expectedClass)
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Type, type)
                 .AddChildContent("Something"));
 
@@ -35,7 +35,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderCustomStyle()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Style, "color: red")
                 .AddChildContent("Something"));
 
@@ -45,7 +45,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderMark()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Mark, true)
                 .AddChildContent("Something"));
 
@@ -55,7 +55,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderDelete()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Delete, true)
                 .AddChildContent("Something"));
 
@@ -65,7 +65,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderUnderline()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Underline, true)
                 .AddChildContent("Something"));
 
@@ -75,7 +75,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderCode()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Code, true)
                 .AddChildContent("Something"));
 
@@ -85,7 +85,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderKeyboard()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Keyboard, true)
                 .AddChildContent("Something"));
 
@@ -95,7 +95,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderStrong()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Strong, true)
                 .AddChildContent("Something"));
 
@@ -105,7 +105,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderDisabled()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Disabled, true)
                 .AddChildContent("Something"));
 
@@ -115,7 +115,7 @@ namespace AntDesign.Tests.Typography
         [Fact]
         public void ItShouldRenderCopyIconWhenCopyable()
         {
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Copyable, true)
                 .AddChildContent("Something"));
 
@@ -138,7 +138,7 @@ namespace AntDesign.Tests.Typography
         {
             JSInterop.Setup<object>(JSInteropConstants.CopyElement, _ => true).SetResult(new { });
 
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.Copyable, true)
                 .AddChildContent("Something"));
 
@@ -157,7 +157,7 @@ namespace AntDesign.Tests.Typography
 
             JSInterop.Setup<object>(JSInteropConstants.Copy, _ => true).SetResult(new { });
 
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.CopyConfig, copyConfig)
                 .Add(x => x.Copyable, true)
                 .AddChildContent("Something"));
@@ -180,7 +180,7 @@ namespace AntDesign.Tests.Typography
 
             JSInterop.Setup<object>(JSInteropConstants.Copy, _ => true).SetResult(new { });
 
-            var systemUnderTest = RenderComponent<Link>(parameters => parameters
+            var systemUnderTest = Render<Link>(parameters => parameters
                 .Add(x => x.CopyConfig, copyConfig)
                 .Add(x => x.Copyable, true)
                 .AddChildContent("Something"));

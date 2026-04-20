@@ -51,7 +51,7 @@
         var prevSelectedItem = cut.Find(".ant-select-selection-item").TextContent.Trim();
         //Act
         _persons.Remove(_persons.First(x => x.Id == value));        
-        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, _persons));
+        cut.Render(parameters => parameters.Add(p => p.DataSource, _persons));
         //Assert        
         prevSelectedItem.Should().Be(selectedPersion.Name);
         cut.Invoking(c => c.Find(".ant-select-selection-item"))
@@ -83,7 +83,7 @@
 //        var prevSelectedItem = cut.Find(".ant-select-selection-item").TextContent.Trim();
 //        //Act
 //        _persons.Remove(_persons.First(x => x.Id == value));
-//        cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, new List<Person>()));
+//        cut.Render(parameters => parameters.Add(p => p.DataSource, new List<Person>()));
 //        //Assert        
 //        prevSelectedItem.Should().Be(selectedPersion.Name);
 //        cut.Invoking(c => c.Find(".ant-select-selection-item"))
@@ -113,7 +113,7 @@
 //            </AntDesign.Select>
 //        );        
 //        //Act        
-//        cut.SetParametersAndRender(parameters => parameters.Add(p => p.Value, 10));
+//        cut.Render(parameters => parameters.Add(p => p.Value, 10));
 //        //Assert
 //        value.Should().Be(10);
 //        cut.Instance.Value.Should().Be(10);

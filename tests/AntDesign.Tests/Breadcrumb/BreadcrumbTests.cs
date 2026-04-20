@@ -12,7 +12,7 @@ namespace AntDesign.Tests.Breadcrumb
         [Fact]
         public void ItShouldRenderWrapperProperly()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Breadcrumb>();
+            var systemUnderTest = Render<AntDesign.Breadcrumb>();
 
             systemUnderTest.MarkupMatches("<nav class=\"ant-breadcrumb\" id:ignore><ol></ol></nav>");
         }
@@ -20,7 +20,7 @@ namespace AntDesign.Tests.Breadcrumb
         [Fact]
         public void ItShouldRenderChildContent()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Breadcrumb>(p => p.AddChildContent("<span>Test</span>"));
+            var systemUnderTest = Render<AntDesign.Breadcrumb>(p => p.AddChildContent("<span>Test</span>"));
 
             systemUnderTest.Find("span").MarkupMatches("<span>Test</span>");
         }

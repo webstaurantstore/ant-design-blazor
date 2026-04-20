@@ -45,7 +45,7 @@ namespace AntDesign.Tests.Form.Validation
                 builder.CloseComponent();
             };
 
-            var wrappedSystemUnderTest = RenderComponent<Form<object>>(parameters => parameters
+            var wrappedSystemUnderTest = Render<Form<object>>(parameters => parameters
                 .Add(x => x.ChildContent, fragment)
                 .Add(x => x.RequiredMark, requiredMark)
                 .Add(x => x.ValidateMode, FormValidateMode.Rules)

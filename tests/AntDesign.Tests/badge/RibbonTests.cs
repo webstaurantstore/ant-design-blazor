@@ -13,7 +13,7 @@ namespace AntDesign.Tests.Badge
         [Fact(DisplayName = "Works with empty params")]
         public void TestRibbonEmpty()
         {
-            var cut = Context.RenderComponent<BadgeRibbon>();
+            var cut = Context.Render<BadgeRibbon>();
             cut.MarkupMatches(@"
                 <div class=""ant-ribbon-wrapper""> 
                     <div class=""ant-ribbon ant-ribbon-placement-end"">
@@ -27,7 +27,7 @@ namespace AntDesign.Tests.Badge
         [Fact(DisplayName = "Works with `start` & `end` placement")]
         public void TestRibbonPlacement()
         {
-            var cut = Context.RenderComponent<BadgeRibbon>(p =>
+            var cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.Placement, "start");
                     p.AddChildContent("<div />");
@@ -44,7 +44,7 @@ namespace AntDesign.Tests.Badge
                 </div>
             ");
 
-            cut = Context.RenderComponent<BadgeRibbon>(p =>
+            cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.Placement, "end");
                     p.AddChildContent("<div />");
@@ -65,7 +65,7 @@ namespace AntDesign.Tests.Badge
         [Fact(DisplayName = "Works with preset color")]
         public void TestRibbonPresetColor()
         {
-            var cut = Context.RenderComponent<BadgeRibbon>(p =>
+            var cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.Color, BadgeColor.Green);
                     p.AddChildContent("<div />");
@@ -88,7 +88,7 @@ namespace AntDesign.Tests.Badge
         {
             var color = "#888";
 
-            var cut = Context.RenderComponent<BadgeRibbon>(p =>
+            var cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.Color, color);
                     p.AddChildContent("<div />");
@@ -110,7 +110,7 @@ namespace AntDesign.Tests.Badge
         [Fact(DisplayName = "Works with string")]
         public void TestRibbonText()
         {
-            var cut = Context.RenderComponent<BadgeRibbon>(p =>
+            var cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.Text, "unicorn");
                     p.AddChildContent("<div />");
@@ -140,7 +140,7 @@ namespace AntDesign.Tests.Badge
 
                 builder.CloseElement();
             };
-            var cut = Context.RenderComponent<BadgeRibbon>(p =>
+            var cut = Context.Render<BadgeRibbon>(p =>
                 {
                     p.Add(x => x.TextTemplate, fragment);
                     p.AddChildContent("<div />");

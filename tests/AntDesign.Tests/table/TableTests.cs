@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using Bunit;
+using Microsoft.AspNetCore.Components;
 
 namespace AntDesign.Tests.Table
 {
@@ -22,26 +23,32 @@ namespace AntDesign.Tests.Table
             Action<ComponentParameterCollectionBuilder<Table<Person>>>? callback = null,
             bool enableSelection = false)
         {
-            return Context.RenderComponent<Table<Person>>(x =>
+            return Context.Render<Table<Person>>(x =>
             {
                 x
                     .Add(b => b.DataSource, persons)
-                    .Add(b => b.ChildContent, p =>
+                    .Add(b => b.ChildContent, (Person p) =>
                     {
-                        var selection = new ComponentParameterCollectionBuilder<Selection>()
-                                .Add(q => q.Key, p.Id.ToString())
-                                .Build()
-                                .ToRenderFragment<Selection>();
+                        RenderFragment selection = b =>
+                        {
+                            b.OpenComponent<Selection>(0);
+                            b.AddAttribute(1, nameof(Selection.Key), p.Id.ToString());
+                            b.CloseComponent();
+                        };
 
-                        var nameCol = new ComponentParameterCollectionBuilder<Column<string>>()
-                                .Add(q => q.Field, p.Name)
-                                .Build()
-                                .ToRenderFragment<Column<string>>();
+                        RenderFragment nameCol = b =>
+                        {
+                            b.OpenComponent<Column<string>>(0);
+                            b.AddAttribute(1, nameof(Column<string>.Field), p.Name);
+                            b.CloseComponent();
+                        };
 
-                        var surnameCol = new ComponentParameterCollectionBuilder<Column<string>>()
-                                .Add(q => q.Field, p.Surname)
-                                .Build()
-                                .ToRenderFragment<Column<string>>();
+                        RenderFragment surnameCol = b =>
+                        {
+                            b.OpenComponent<Column<string>>(0);
+                            b.AddAttribute(1, nameof(Column<string>.Field), p.Surname);
+                            b.CloseComponent();
+                        };
 
                         return builder =>
                         {
@@ -49,12 +56,10 @@ namespace AntDesign.Tests.Table
                             nameCol(builder);
                             surnameCol(builder);
                         };
-                    }
-                    );
+                    });
 
                 callback?.Invoke(x);
-            }
-            );
+            });
         }
 
         //[Fact]
@@ -98,7 +103,7 @@ namespace AntDesign.Tests.Table
 
             persons.RemoveAt(0);
 
-            cut.SetParametersAndRender(b => b.Add(q => q.DataSource, persons));
+            cut.Render(b => b.Add(q => q.DataSource, persons));
 
             cut.RecordedMarkupMatches();
         }
@@ -112,34 +117,40 @@ namespace AntDesign.Tests.Table
                 new Person {Id = 2, Name = "Jane", Surname = "Doe"}
             };
 
-            var cut = Context.RenderComponent<Table<Person>>(x =>
+            var cut = Context.Render<Table<Person>>(x =>
             {
                 x.Add(b => b.DataSource, persons)
-                .Add(b => b.ChildContent, p =>
+                .Add(b => b.ChildContent, (Person p) =>
                 {
-                    var selection = new ComponentParameterCollectionBuilder<Selection>()
-                        .Add(q => q.Key, p.Id.ToString())
-                        .Add(q => q.HeaderColSpan, 2)
-                        .Add(q => q.ColSpan, 1)
-                        .Add(q => q.RowSpan, 2)
-                        .Build()
-                        .ToRenderFragment<Selection>();
+                    RenderFragment selection = b =>
+                    {
+                        b.OpenComponent<Selection>(0);
+                        b.AddAttribute(1, nameof(Selection.Key), p.Id.ToString());
+                        b.AddAttribute(2, nameof(Selection.HeaderColSpan), 2);
+                        b.AddAttribute(3, nameof(Selection.ColSpan), 1);
+                        b.AddAttribute(4, nameof(Selection.RowSpan), 2);
+                        b.CloseComponent();
+                    };
 
-                    var nameCol = new ComponentParameterCollectionBuilder<Column<string>>()
-                        .Add(q => q.Field, p.Name)
-                        .Add(q => q.HeaderColSpan, 0)
-                        .Add(q => q.ColSpan, 2)
-                        .Add(q => q.RowSpan, 1)
-                        .Build()
-                        .ToRenderFragment<Column<string>>();
+                    RenderFragment nameCol = b =>
+                    {
+                        b.OpenComponent<Column<string>>(0);
+                        b.AddAttribute(1, nameof(Column<string>.Field), p.Name);
+                        b.AddAttribute(2, nameof(Column<string>.HeaderColSpan), 0);
+                        b.AddAttribute(3, nameof(Column<string>.ColSpan), 2);
+                        b.AddAttribute(4, nameof(Column<string>.RowSpan), 1);
+                        b.CloseComponent();
+                    };
 
-                    var surnameCol = new ComponentParameterCollectionBuilder<Column<string>>()
-                        .Add(q => q.Field, p.Surname)
-                        .Add(q => q.HeaderColSpan, 1)
-                        .Add(q => q.ColSpan, 0)
-                        .Add(q => q.RowSpan, 0)
-                        .Build()
-                        .ToRenderFragment<Column<string>>();
+                    RenderFragment surnameCol = b =>
+                    {
+                        b.OpenComponent<Column<string>>(0);
+                        b.AddAttribute(1, nameof(Column<string>.Field), p.Surname);
+                        b.AddAttribute(2, nameof(Column<string>.HeaderColSpan), 1);
+                        b.AddAttribute(3, nameof(Column<string>.ColSpan), 0);
+                        b.AddAttribute(4, nameof(Column<string>.RowSpan), 0);
+                        b.CloseComponent();
+                    };
 
                     return builder =>
                     {

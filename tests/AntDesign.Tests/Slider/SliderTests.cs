@@ -21,7 +21,7 @@ namespace AntDesign.Tests.Slider
         [InlineData(false, false)]
         public Task ItShouldRenderAriaPropertiesWithCorrectValues(bool hasTooltip, bool disabled)
         {
-            var systemUnderTest = RenderComponent<Slider<double>>(parameters => parameters
+            var systemUnderTest = Render<Slider<double>>(parameters => parameters
                 .Add(x => x.HasTooltip, hasTooltip)
                 .Add(x => x.DefaultValue, 15.2)
                 .Add(x => x.Min, 12.5)
@@ -52,7 +52,7 @@ namespace AntDesign.Tests.Slider
         {
             Action systemUnderTest = () =>
             {
-                RenderComponent<Slider<double>>(parameters => parameters
+                Render<Slider<double>>(parameters => parameters
                     .Add(x => x.Step, null)
                     .Add(x => x.Marks, null)
                 );
@@ -71,7 +71,7 @@ namespace AntDesign.Tests.Slider
         {
             Action systemUnderTest = () =>
             {
-                RenderComponent<Slider<double>>(parameters => parameters.Add(x => x.Step, step));
+                Render<Slider<double>>(parameters => parameters.Add(x => x.Step, step));
             };
 
             systemUnderTest.Should().Throw<ArgumentException>().WithMessage("Must greater than 0. (Parameter 'Step')");
@@ -86,7 +86,7 @@ namespace AntDesign.Tests.Slider
         {
             Action systemUnderTest = () =>
             {
-                RenderComponent<Slider<double>>(parameters => parameters
+                Render<Slider<double>>(parameters => parameters
                     .Add(x => x.Step, step)
                     .Add(x => x.Min, min)
                     .Add(x => x.Max, max)
@@ -106,7 +106,7 @@ namespace AntDesign.Tests.Slider
         {
             Action systemUnderTest = () =>
             {
-                RenderComponent<Slider<double>>(parameters => parameters
+                Render<Slider<double>>(parameters => parameters
                     .Add(x => x.Step, step)
                     .Add(x => x.Min, min)
                     .Add(x => x.Max, max)
@@ -125,7 +125,7 @@ namespace AntDesign.Tests.Slider
         [InlineData(false, false)]
         public Task ItShouldRenderAriaPropertiesWithCorrectValues_ForRange(bool hasTooltip, bool disabled)
         {
-            var systemUnderTest = RenderComponent<Slider<(double, double)>>(parameters => parameters
+            var systemUnderTest = Render<Slider<(double, double)>>(parameters => parameters
                 .Add(x => x.HasTooltip, hasTooltip)
                 .Add(x => x.DefaultValue, (15.5, 25.1))
                 .Add(x => x.Min, 12.5)
@@ -171,7 +171,7 @@ namespace AntDesign.Tests.Slider
         [Fact]
         public Task ItShouldRenderProperMarkup()
         {
-            var systemUnderTest = RenderComponent<Slider<double>>(parameters => parameters
+            var systemUnderTest = Render<Slider<double>>(parameters => parameters
                 .Add(x => x.DefaultValue, 30)
             );
 
@@ -191,7 +191,7 @@ namespace AntDesign.Tests.Slider
         {
             JSInterop.Mode = JSRuntimeMode.Loose;
 
-            var systemUnderTest = RenderComponent<Slider<double>>(parameters => parameters
+            var systemUnderTest = Render<Slider<double>>(parameters => parameters
                 .Add(x => x.DefaultValue, 30)
                 .Add(x => x.HasTooltip, true)
             );
@@ -211,7 +211,7 @@ namespace AntDesign.Tests.Slider
         {
             JSInterop.Mode = JSRuntimeMode.Loose;
 
-            var systemUnderTest = RenderComponent<Slider<(double, double)>>(parameters => parameters
+            var systemUnderTest = Render<Slider<(double, double)>>(parameters => parameters
                 .Add(x => x.DefaultValue, (10, 30))
                 .Add(x => x.HasTooltip, true)
             );
@@ -232,7 +232,7 @@ namespace AntDesign.Tests.Slider
         {
             JSInterop.Mode = JSRuntimeMode.Loose;
 
-            var systemUnderTest = RenderComponent<Slider<(double, double)>>(parameters => parameters
+            var systemUnderTest = Render<Slider<(double, double)>>(parameters => parameters
                 .Add(x => x.DefaultValue, (10, 30))
                 .Add(x => x.HasTooltip, true)
             );
@@ -251,7 +251,7 @@ namespace AntDesign.Tests.Slider
         [Fact]
         public Task ItShouldRenderProperMarkup_ForMarkers()
         {
-            var systemUnderTest = RenderComponent<Slider<double>>(parameters => parameters
+            var systemUnderTest = Render<Slider<double>>(parameters => parameters
                 .Add(x => x.DefaultValue, 30)
                 .Add(x => x.Marks, new[]
                 {
@@ -332,7 +332,7 @@ namespace AntDesign.Tests.Slider
         [MemberData(nameof(MarkersActiveTestData))]
         public Task ItShouldRenderProperClassForMarkersActive(int value, string[] expectedClassesInOrder)
         {
-            var systemUnderTest = RenderComponent<Slider<double>>(parameters => parameters
+            var systemUnderTest = Render<Slider<double>>(parameters => parameters
                 .Add(x => x.DefaultValue, value)
                 .Add(x => x.Marks, new[]
                 {

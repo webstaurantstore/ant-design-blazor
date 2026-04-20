@@ -17,7 +17,7 @@ namespace AntDesign.Tests.Avatar
     {
         private void ItShouldSetSizeProperly(OneOf<AvatarSize, string> size, string expectedClass, string expectedStyle)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Size, size)
                 .Add(x => x.Icon, "user"));
 
@@ -48,7 +48,7 @@ namespace AntDesign.Tests.Avatar
         [InlineData(null, "")]
         public void ItShouldProperlyStyleShapes(AvatarShape? shape, string expectedClass)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Shape, shape)
                 .Add(x => x.Icon, "user"));
 
@@ -83,7 +83,7 @@ namespace AntDesign.Tests.Avatar
                     Width = avatarWidth
                 });
 
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Text, "KR"));
 
             systemUnderTest.MarkupMatches(@$"<span class=""ant-avatar"" style="""" id:ignore>
@@ -102,7 +102,7 @@ namespace AntDesign.Tests.Avatar
                 .Setup<DomRect>("AntDesign.interop.domInfoHelper.getBoundingClientRect", _ => true)
                 .SetResult(null);
 
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Text, "KR"));
 
             systemUnderTest.MarkupMatches(@$"<span class=""ant-avatar"" style="""" id:ignore>
@@ -139,7 +139,7 @@ namespace AntDesign.Tests.Avatar
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.ChildContent, fragment));
 
             systemUnderTest.MarkupMatches(@$"<span class=""ant-avatar"" style="""" id:ignore>
@@ -154,7 +154,7 @@ namespace AntDesign.Tests.Avatar
         {
             var calledOnError = false;
 
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Size, AvatarSize.Default)
                 .Add(x => x.Src, "InvalidImage")
                 .Add(x => x.OnError, () => calledOnError = true)
@@ -168,7 +168,7 @@ namespace AntDesign.Tests.Avatar
         [Fact]
         public void ItShouldRenderIconWhenImageErrorsAndGivenIcon()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Size, AvatarSize.Default)
                 .Add(x => x.Src, "InvalidImage")
                 .Add(x => x.Icon, "user")
@@ -197,7 +197,7 @@ namespace AntDesign.Tests.Avatar
                 .Setup<DomRect>("AntDesign.interop.domInfoHelper.getBoundingClientRect", _ => true)
                 .SetResult(new DomRect());
 
-            var systemUnderTest = RenderComponent<AntDesign.Avatar>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Avatar>(parameters => parameters
                 .Add(x => x.Size, AvatarSize.Default)
                 .Add(x => x.Src, "InvalidImage")
                 .Add(x => x.Text, "USER"));

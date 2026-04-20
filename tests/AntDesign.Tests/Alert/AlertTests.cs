@@ -27,7 +27,7 @@ namespace AntDesign.Tests.Alert
         [InlineData(AlertType.Info, "ant-alert-info")]
         public void ItShouldSetProperClassForTypeParameter(AlertType type, string expectedClass)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Type, type));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Type, type));
 
             systemUnderTest.MarkupMatches($"<div data-show=\"true\" class=\" ant-alert {expectedClass} ant-alert-no-icon\" style=\"\" id:ignore>"
                 + "<div class=\"ant-alert-content\"></div>"
@@ -41,7 +41,7 @@ namespace AntDesign.Tests.Alert
         [InlineData(AlertType.Info, MessageOnlyInfoIcon)]
         public void ItShouldShowIconWithMessage(AlertType type, string expectedMarkup)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Message, "Test")
                 .Add(x => x.Type, type)
                 .Add(x => x.ShowIcon, true));
@@ -56,7 +56,7 @@ namespace AntDesign.Tests.Alert
         [InlineData(AlertType.Info, MessageAndDescriptionInfoIcon)]
         public void ItShouldShowIconWithDescription(AlertType type, string expectedMarkup)
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Message, "Test")
                 .Add(x => x.Description, "Test")
                 .Add(x => x.Type, type)
@@ -76,7 +76,7 @@ namespace AntDesign.Tests.Alert
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Icon, fragment)
                 .Add(x => x.ShowIcon, true));
 
@@ -100,7 +100,7 @@ namespace AntDesign.Tests.Alert
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Icon, fragment)
                 .Add(x => x.ShowIcon, false));
 
@@ -113,7 +113,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldShowClose()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
 
             systemUnderTest.Find("button.ant-alert-close-icon").Should().NotBeNull();
         }
@@ -121,7 +121,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldShowCustomCloseText()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Closable, true)
                 .Add(x => x.CloseText, "Close Please"));
 
@@ -133,7 +133,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public async Task ItShouldRemoveElementWhenCloseClicked()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
 
             await systemUnderTest.InvokeAsync(() => systemUnderTest.Find("button.ant-alert-close-icon").Click());
 
@@ -145,7 +145,7 @@ namespace AntDesign.Tests.Alert
         {
             var delegateExecuted = false;
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Closable, true)
                 .Add(x => x.OnClose, () => delegateExecuted = true)
             );
@@ -160,7 +160,7 @@ namespace AntDesign.Tests.Alert
         {
             var delegateExecuted = false;
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Closable, true)
                 .Add(x => x.AfterClose, () => delegateExecuted = true)
             );
@@ -175,7 +175,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public async Task ItShouldApplyClassesForSmoothCloseOnCloseClicked()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Closable, true));
 
             await systemUnderTest.InvokeAsync(() => systemUnderTest.Find("button.ant-alert-close-icon").Click());
 
@@ -189,7 +189,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldRenderMessage()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Message, "Test message"));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Message, "Test message"));
 
             systemUnderTest.MarkupMatches($"<div data-show=\"true\" class=\" ant-alert ant-alert-info ant-alert-no-icon\" style=\"\" id:ignore>"
                 + "<div class=\"ant-alert-content\">"
@@ -208,7 +208,7 @@ namespace AntDesign.Tests.Alert
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.MessageTemplate, fragment));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.MessageTemplate, fragment));
 
             systemUnderTest.MarkupMatches($"<div data-show=\"true\" class=\" ant-alert ant-alert-info ant-alert-no-icon\" style=\"\" id:ignore>"
                 + "<div class=\"ant-alert-content\">"
@@ -227,7 +227,7 @@ namespace AntDesign.Tests.Alert
                 builder.CloseElement();
             };
 
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.ChildContent, fragment));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.ChildContent, fragment));
 
             systemUnderTest.MarkupMatches($"<div data-show=\"true\" class=\" ant-alert ant-alert-info ant-alert-no-icon ant-alert-with-description\" style=\"\" id:ignore>"
                 + "<div class=\"ant-alert-content\">"
@@ -238,7 +238,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldRenderDescription()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Description, "Here is some more detail")
                 .Add(x => x.Message, "Something happened"));
 
@@ -251,7 +251,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldRenderAsBannerWithDefaults()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters.Add(x => x.Banner, true));
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters.Add(x => x.Banner, true));
 
             systemUnderTest.MarkupMatches(@"<div data-show=""true"" class="" ant-alert ant-alert-warning ant-alert-banner"" style:ignore id:ignore>
                 <span role=""img"" class=""ant-alert-icon anticon anticon-exclamation-circle"" id:ignore>
@@ -270,7 +270,7 @@ namespace AntDesign.Tests.Alert
         [Fact]
         public void ItShouldRenderAsBannerWithNoIcon()
         {
-            var systemUnderTest = RenderComponent<AntDesign.Alert>(parameters => parameters
+            var systemUnderTest = Render<AntDesign.Alert>(parameters => parameters
                 .Add(x => x.Banner, true)
                 .Add(x => x.ShowIcon, false));
 

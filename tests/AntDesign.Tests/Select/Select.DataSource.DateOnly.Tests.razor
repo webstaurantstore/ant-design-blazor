@@ -29,7 +29,7 @@
         // Act
         var newData = new DateOnly[] { new DateOnly(2026, 1, 2) };
 
-        Action act = () => cut.SetParametersAndRender(parameters => parameters.Add(p => p.DataSource, newData));
+        Action act = () => cut.Render(parameters => parameters.Add(p => p.DataSource, newData));
 
         // Assert
         act.Should().NotThrow();

@@ -32,7 +32,7 @@ namespace AntDesign.Tests.Tabs
 
             Context.Services.AddScoped(_ => jsRuntime.Object);
 
-            var cut = Context.RenderComponent<AntDesign.Tabs>(tabs => tabs
+            var cut = Context.Render<AntDesign.Tabs>(tabs => tabs
                 .Add(x => x.DefaultActiveKey, "2")
                 .Add(x => x.Id, "1")
                 .Add(b => b.ChildContent, b => childContent(b))
@@ -43,15 +43,22 @@ namespace AntDesign.Tests.Tabs
 
         private static RenderFragment CreateTabPanel(string key, Action<ComponentParameterCollectionBuilder<TabPane>>? configure = null)
         {
-            var tabPane1Builder = new ComponentParameterCollectionBuilder<TabPane>()
-                .Add(x => x.Key, key)
-                .Add(x => x.Id, key)
-                .Add(x => x.Tab, $"Tab {key}")
-                .Add(x => x.ChildContent, $"Content {key}".ToRenderFragment());
+            return builder =>
+            {
+                builder.OpenComponent<TabPane>(0);
+                builder.AddAttribute(1, nameof(TabPane.Key), key);
+                builder.AddAttribute(2, nameof(TabPane.Id), key);
+                builder.AddAttribute(3, nameof(TabPane.Tab), $"Tab {key}");
+                builder.AddAttribute(4, nameof(TabPane.ChildContent), $"Content {key}".ToRenderFragment());
 
-            configure?.Invoke(tabPane1Builder);
+                configure?.Invoke(new ComponentParameterCollectionBuilder<TabPane>()
+                    .Add(x => x.Key, key)
+                    .Add(x => x.Id, key)
+                    .Add(x => x.Tab, $"Tab {key}")
+                    .Add(x => x.ChildContent, $"Content {key}".ToRenderFragment()));
 
-            return tabPane1Builder.Build().ToRenderFragment<TabPane>();
+                builder.CloseComponent();
+            };
         }
 
         [Fact]
@@ -90,7 +97,7 @@ namespace AntDesign.Tests.Tabs
             Context.Services.AddScoped(_ => jsRuntime.Object);
 
             // Act: This should not throw an exception even with missing keys
-            var cut = Context.RenderComponent<AntDesign.Tabs>(tabs => tabs
+            var cut = Context.Render<AntDesign.Tabs>(tabs => tabs
                 .Add(x => x.DefaultActiveKey, "2")
                 .Add(x => x.Id, "1")
                 .Add(b => b.ChildContent, b =>
@@ -127,7 +134,7 @@ namespace AntDesign.Tests.Tabs
             Context.Services.AddScoped(_ => jsRuntime.Object);
 
             // Act: This should not throw an exception even with null dictionary
-            var cut = Context.RenderComponent<AntDesign.Tabs>(tabs => tabs
+            var cut = Context.Render<AntDesign.Tabs>(tabs => tabs
                 .Add(x => x.DefaultActiveKey, "2")
                 .Add(x => x.Id, "1")
                 .Add(b => b.ChildContent, b =>
